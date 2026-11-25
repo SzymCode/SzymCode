@@ -5,10 +5,6 @@
 [English](README.md) | **Polski**
 
 </div>
-  
-Samouk z pasją do rozwoju - szukam ambitnych projektów, w których mogę wnieść realną wartość. Na co dzień pracuję z technologiami takimi jak **Laravel**, **Nuxt**, **Vue**, **Next**, **React**, **Symfony**, Django, Prestashop i WordPress, tworząc przyjazne interfejsy z CSS3/SCSS, PrimeVue, GSAP, Tailwind i Material UI.
-
-Stawiam na niezawodny, łatwy w utrzymaniu kod - testuję z Pest, PHPUnit, Jest, Vitest, Cypress i Storybook. Mam też doświadczenie w DevOps, Docker i CI/CD, a cyberbezpieczeństwo traktuję jako dodatkową dziedzinę rozwoju.
 
 Twórca i główny developer [Nucleify](https://nucleify.io) - **przenieś swój projekt z frameworka do frameworka bezpośrednio, bez naruszania logiki biznesowej**. Chmurowy kompilator TypeScript AST i CLI ([@nucleify/cli](https://cli.nucleify.io)) emitujący czysty, natywny kod do **Vue · React · Nuxt · Next · Astro · Svelte · Solid** oraz wspólne jądro produktu (web · admin · docs).
 

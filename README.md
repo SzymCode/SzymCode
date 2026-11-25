@@ -5,10 +5,6 @@
 **English** | [Polski](README_PL.md)
 
 </div>
-  
-As a self-taught developer, I’m actively seeking challenging career opportunities where I can grow and contribute. Every day, I work with technologies like **Laravel**, **Nuxt**, **Vue**, **Next**, **React**, **Symfony**, Django, Prestashop and WordPress, crafting user-friendly interfaces with CSS3/SCSS, PrimeVue, GSAP, Tailwind and Material UI.
-
-I’m dedicated to writing reliable, maintainable code, and I enjoy testing with tools such as Pest, PHPUnit, Jest, Vitest, Cypress, and Storybook to ensure high quality. Beyond development, I’m experienced in DevOps, Docker, CI/CD, and passionate about cybersecurity.
 
 Founder and core developer of [Nucleify](https://nucleify.io) - **migrate your project directly framework-to-framework without touching business logic**. Cloud-powered TypeScript AST compiler & CLI ([@nucleify/cli](https://cli.nucleify.io)) emitting clean, native code to **Vue · React · Nuxt · Next · Astro · Svelte · Solid** alongside a shared product nucleus (web · admin · docs).
 
