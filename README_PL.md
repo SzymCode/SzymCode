@@ -703,9 +703,9 @@ Sercem całego ekosystemu jest [`@nucleify/cli`](https://cli.nucleify.io) (`nuc`
 <details><summary> 📊 Statystyki GitHub  </summary> 
 <br>
 
-![Profile Details](./profile-summary-card-output/transparent/0-profile-details.svg)
-![Productive Time](./profile-summary-card-output/transparent/4-productive-time.svg)
-![Most Commit Language](./profile-summary-card-output/transparent/2-most-commit-language.svg)
+![Profile Details](./profile-summary-cards/transparent/0-profile-details.svg)
+![Productive Time](./profile-summary-cards/transparent/4-productive-time.svg)
+![Most Commit Language](./profile-summary-cards/transparent/2-most-commit-language.svg)
 
 </details>  
 

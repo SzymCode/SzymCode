@@ -34,16 +34,47 @@ jobs:
           AUTO_PUSH: false
           THEME: "transparent"
 
-      - name: Commit and push cards
+      - name: Normalize output and commit
         run: |
           set -euo pipefail
+
+          SRC=profile-summary-card-output
+          DEST=profile-summary-cards
+
+          rm -rf "$DEST"
+          mv "$SRC" "$DEST"
+
+          # Drop the upstream PAT reminder table from Theme Preview.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("profile-summary-cards")
+          for path in root.rglob("*.md"):
+              text = path.read_text()
+              text = text.replace("profile-summary-card-output", "profile-summary-cards")
+              text = re.sub(
+                  r"\| :bell: \| If only show Top Languages card here,.*?\| :-------: \| :-+ \|\n*",
+                  "",
+                  text,
+                  flags=re.S,
+              )
+              path.write_text(text)
+          PY
+
           git config user.email "profile-summary-cards-bot@example.com"
           git config user.name "profile-summary-cards[bot]"
-          git add profile-summary-card-output
+
+          # Drop the upstream default folder if it reappears as empty leftover.
+          git rm -r --ignore-unmatch profile-summary-card-output >/dev/null 2>&1 || true
+          git add profile-summary-cards
+          git add -u profile-summary-card-output 2>/dev/null || true
+
           if git diff --staged --quiet; then
             echo "No card changes to commit"
             exit 0
           fi
-          git commit -m "Generate profile summary cards"
+
+          git commit -m "docs: regenerate profile summary cards"
           git pull --rebase --autostash origin main
           git push origin HEAD:main
