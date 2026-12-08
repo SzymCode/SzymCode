@@ -4,11 +4,10 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/profile-summary-cards.yml"
+
+concurrency:
+  group: profile-summary-cards
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -19,6 +18,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # PAT reads private repos for language/commit stats.
+      # AUTO_PUSH is off — upstream push retries race and treat
+      # "nothing to commit" (on stderr) as a hard failure.
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
@@ -26,6 +31,19 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           BRANCH_NAME: "main"
           UTC_OFFSET: "7"
-          AUTO_PUSH: true
-          # Match the theme already used in the profile README.
+          AUTO_PUSH: false
           THEME: "transparent"
+
+      - name: Commit and push cards
+        run: |
+          set -euo pipefail
+          git config user.email "profile-summary-cards-bot@example.com"
+          git config user.name "profile-summary-cards[bot]"
+          git add profile-summary-card-output
+          if git diff --staged --quiet; then
+            echo "No card changes to commit"
+            exit 0
+          fi
+          git commit -m "Generate profile summary cards"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
