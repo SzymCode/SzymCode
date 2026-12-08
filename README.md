@@ -747,9 +747,9 @@ At the heart of the ecosystem is [`@nucleify/cli`](https://cli.nucleify.io) (`nu
 <details><summary> 📊 GitHub Stats  </summary> 
 <br>
 
-![Profile Details](http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SzymCode&theme=transparent)
-![Productive Time](http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=SzymCode&theme=transparent&utcOffset=+7)
-![Productive Time](http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=SzymCode&theme=transparent&utcOffset=+7)
+![Profile Details](./profile-summary-card-output/transparent/0-profile-details.svg)
+![Productive Time](./profile-summary-card-output/transparent/4-productive-time.svg)
+![Most Commit Language](./profile-summary-card-output/transparent/2-most-commit-language.svg)
 
 </details>  
 
